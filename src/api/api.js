@@ -19,7 +19,16 @@ export const loginUser= async(data)=>{
         const res= await api.post('/login', data);
         return res.data;
     }catch(err){
-        console.log("Error while logging in the user!!", err.response.data)
+        console.log("Error while logging in the user!!", err.response?.data||err.message)
         throw err;
+    }
+}
+
+export const fetchRole= async()=>{
+    try{
+        const res= await api.get('/validate');
+        return res.data;
+    }catch(err){
+        console.log("Error while fetching th euser role...");
     }
 }
