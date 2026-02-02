@@ -4,6 +4,7 @@ import { loginUser } from "@/api/api";
 import { loginSchema } from "@/validations/loginSchema";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Register(){
     const [email, setEmail]= useState("");
@@ -12,6 +13,7 @@ export default function Register(){
     const [successMsg, setSuccessMsg]= useState("");
     const [errorMsg, setErrorMsg]= useState("");
     const router= useRouter();
+    const {setUser}= useAuth();
 
     const handleSubmit= async(e)=>{
         e.preventDefault();
@@ -29,6 +31,7 @@ export default function Register(){
         try{
             const res = await loginUser(result.data);
             setSuccessMsg(res.message||"Login Successful!!!!");
+            setUser(res.user);
             router.push('/dashboard');
             setEmail("");
             setPassword("");
