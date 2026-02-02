@@ -26,7 +26,6 @@ export default function Register(){
         }
         setErrors({});
 
-        console.log("Sending:", result.data);
 
         try{
             const res = await loginUser(result.data);
@@ -35,7 +34,6 @@ export default function Register(){
             router.push('/dashboard');
             setEmail("");
             setPassword("");
-            console.log("Success:", res);
         }catch(err){
             setSuccessMsg("");
             if (err.response?.data?.errors) {
