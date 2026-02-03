@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme{
+  --color-background-blue: #000080;
+}
+
 /* :root {
   --background: #ffffff;
   --foreground: #171717;
