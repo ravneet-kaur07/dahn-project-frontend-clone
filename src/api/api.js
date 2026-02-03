@@ -32,3 +32,21 @@ export const fetchRole= async()=>{
         console.log("Error while fetching th euser role...");
     }
 }
+
+export const getProfile= async()=>{
+    try{
+        const res= await api.get('/profile');
+        return res.data;
+    }catch(err){
+        console.log("Error while fetching the profile data");
+    }
+}
+
+// export const updateProfile= async(data)=>{
+//     try{
+//         const res= await api.patch('/profile/update');
+//         return res.data;
+//     }catch(err){
+//         console.log("Error while updating the user");
+//     }
+// }
